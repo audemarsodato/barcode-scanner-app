@@ -1,24 +1,43 @@
 {
   "expo": {
-    "name": "barcode-scanner-app",
+    "scheme": "barcodescanner",
+    "name": "Barcode Scanner App",
     "slug": "barcode-scanner-app",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
+    "icon": "./assets/barcode-scanner-icon.png",
+    "userInterfaceStyle": "automatic",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.audemars.barcodescanner"
     },
     "android": {
-      "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
-        "foregroundImage": "./assets/android-icon-foreground.png",
-        "backgroundImage": "./assets/android-icon-background.png",
-        "monochromeImage": "./assets/android-icon-monochrome.png"
-      }
+        "package": "com.audemars.barcodescanner",
+        "adaptiveIcon": {
+                "backgroundColor": "#E6F4FE",
+                "foregroundImage": "./assets/android-icon-foreground.png",
+                "backgroundImage": "./assets/android-icon-background.png",
+                "monochromeImage": "./assets/android-icon-monochrome.png"
+        }
     },
     "web": {
-      "favicon": "./assets/favicon.png"
-    }
+            "favicon": "./assets/barcode-scanner-icon.png"
+        },
+        "plugins": [
+                "expo-router",
+                "expo-status-bar",
+                [
+                        "expo-splash-screen",
+                        {
+                                "image": "./assets/barcode-scanner-icon.png",
+                                "backgroundColor": "#ffffff",
+                                "imageWidth": 200,
+                                "dark": {
+                                        "image": "./assets/barcode-scanner-icon-dark.png",
+                                        "backgroundColor": "#000000"
+                                }
+                        }
+                ]
+    ]
   }
 }
