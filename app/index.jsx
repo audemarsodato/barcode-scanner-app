@@ -1,4 +1,4 @@
-import { View, Text, StyleSheet, Button, Pressable } from 'react-native'
+import { View, Text, StyleSheet, Button, Pressable, StatusBar, Linking } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { CameraView, useCameraPermissions } from 'expo-camera'
 import { useEffect, useState } from 'react'
@@ -83,17 +83,33 @@ export default function Home() {
                 setLightOn(current => !current)
         }
 
+        const handleRequestPermission = async () => {
+                try {
+                        const result = await requestPermission()
+
+                        if (!result.canAskAgain) {
+                                await Linking.openSettings()
+                        }
+                        console.log('Camera permission:', result)
+                }
+                catch (error) {
+                        console.log('Camera permission failed:', error)
+                }
+        }
+
         if (!permission) return <View />
 
         if (!permission.granted) return (
-                <SafeAreaView>
-                        <Text>Camera permission is required</Text>
-                        <Button onPress={requestPermission} title='Grant Permission' />
+                <SafeAreaView style={{alignItems: 'center', justifyContent: 'center', flex: 1, gap: 12, backgroundColor: '#ffffff'}}>
+                        <StatusBar barStyle='dark-content'/>
+                        <Text style={{fontSize: 16}}>Camera permission is required</Text>
+                        <Button onPress={handleRequestPermission} title='Grant Permission' />
                 </SafeAreaView>
         )
                 
         return (
                 <SafeAreaView style={styles.container}>
+                        <StatusBar barStyle='dark-content'/>
                         <Pressable
                                 onPress={onPressCameraView}
                                         style={{padding: 12, borderWidth: 2, borderColor: '#000', borderRadius: 28, position: 'relative'}} 
@@ -110,7 +126,14 @@ export default function Home() {
                                 >
                                         {/* <Barcode size={32} color="rgba(0, 0, 0, 0.6)" strokeWidth={0.3} size={200}/> */}
                                 </CameraView>
+                                <Ionicons size={20} name={lightOn ? 'flashlight' : 'flashlight-outline'} style={{position: 'absolute', bottom: 20, right: 20, color: 'yellow'}} />
                         </Pressable>
+                        
+                        {productGtin &&
+                                <View>
+                                        {messagePrompt}
+                                </View>
+                        }
 
                         {productGtin &&
                                 <View style={styles.detailsContainer}>
@@ -126,17 +149,12 @@ export default function Home() {
 
                         {!messagePrompt &&
                                 <View>
-                                        <Text>
-                                                {`${!productGtin ? 'Scan GTIN barcode on the product' : 'Scan barcode on the price tag to check match'}`}
+                                        <Text style={{marginVertical: 8, opacity: 0.6, fontSize: 14, fontWeight: 500, textAlign: 'center'}}>
+                                                {`${!productGtin ? 'Scan the barcode on the product' : 'Scan the barcode on the price tag to check match'}`}
                                         </Text>
                                 </View>
                         }
 
-                        {productGtin &&
-                                <View>
-                                        {messagePrompt}
-                                </View>
-                        }
                 </SafeAreaView>
         )
 }
@@ -148,7 +166,9 @@ const styles = StyleSheet.create({
                 justifyContent: 'start',
 
                 gap: 12,
-                padding: 24
+                padding: 24,
+
+                backgroundColor: '#ffffff'
         },
         removeButton: {
                 backgroundColor: '#000',

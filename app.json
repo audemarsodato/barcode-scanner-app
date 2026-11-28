@@ -9,35 +9,46 @@
     "userInterfaceStyle": "automatic",
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.audemars.barcodescanner"
+      "bundleIdentifier": "com.audemars.barcodescanner",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
     },
     "android": {
-        "package": "com.audemars.barcodescanner",
-        "adaptiveIcon": {
-                "backgroundColor": "#E6F4FE",
-                "foregroundImage": "./assets/android-icon-foreground.png",
-                "backgroundImage": "./assets/android-icon-background.png",
-                "monochromeImage": "./assets/android-icon-monochrome.png"
-        }
+      "package": "com.audemars.barcodescanner",
+      "adaptiveIcon": {
+        "backgroundColor": "#ffffff",
+        "foregroundImage": "./assets/barcode-scanner-icon.png"
+      }
     },
     "web": {
-            "favicon": "./assets/barcode-scanner-icon.png"
-        },
-        "plugins": [
-                "expo-router",
-                "expo-status-bar",
-                [
-                        "expo-splash-screen",
-                        {
-                                "image": "./assets/barcode-scanner-icon.png",
-                                "backgroundColor": "#ffffff",
-                                "imageWidth": 200,
-                                "dark": {
-                                        "image": "./assets/barcode-scanner-icon-dark.png",
-                                        "backgroundColor": "#000000"
-                                }
-                        }
-                ]
-    ]
+      "favicon": "./assets/barcode-scanner-icon.png"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-status-bar",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/barcode-scanner-icon.png",
+          "backgroundColor": "#ffffff",
+          "imageWidth": 200,
+          "dark": {
+            "image": "./assets/barcode-sacnner-icon-dark.png",
+            "backgroundColor": "#000000"
+          }
+        }
+      ]
+    ],
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "e7793b60-453d-4ef7-bfd4-e5ad21fc51b6"
+      }
+    }
   }
 }
